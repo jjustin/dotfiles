@@ -14,6 +14,7 @@
     inputs.nixvim.homeModules.nixvim
     ./fonts.nix
     ./packages.nix
+    
     ./programs
 
     inputs.homebrew.homeManagerModules.default

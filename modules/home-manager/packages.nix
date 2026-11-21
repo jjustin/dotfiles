@@ -23,6 +23,7 @@
       # neovim # installed via nixvim, installing it here breaks the nixvim modules
       # ngrok
       nil # nix LSP
+      nixd
       nixfmt
       usage # autocompletion for mise
       uv # use for python. See ../nixos/packages.nix if you need dynamic libraries installed.

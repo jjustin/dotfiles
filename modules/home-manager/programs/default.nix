@@ -28,4 +28,6 @@
       NonUSBackslash = "GraveAccent";
     };
   };
+
+  services.ssh-agent.enable = pkgs.stdenv.hostPlatform.isLinux;
 }

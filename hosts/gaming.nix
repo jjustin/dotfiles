@@ -11,6 +11,7 @@
     };
     unfreePackages = [
       (lib.getName pkgs.rar)
+      (lib.getName pkgs.claude-code)
     ];
   };
 }
