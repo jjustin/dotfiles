@@ -48,11 +48,15 @@
       export PATH="$HOME/.nix-profile/bin:$PATH"
 
       # kubectl
-      source <(kubectl completion zsh)
-
+      if command -v kubectl &>/dev/null; then
+        source <(kubectl completion zsh)
+      fi
+      
       # taskfile
-      source <(task --completion zsh)
-
+      if command -v task &>/dev/null; then
+        source <(task --completion zsh)
+      fi
+      
       # Nix
       if [ -e '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' ]; then
         . '/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh'
@@ -66,7 +70,9 @@
       export PATH=~/go/bin:$PATH
 
       # Restish autocomplete
-      source <(restish completion zsh); compdef _restish restish
+      if command -v restish &>/dev/null; then
+        source <(restish completion zsh); compdef _restish restish
+      fi
     '';
 
     oh-my-zsh = {
