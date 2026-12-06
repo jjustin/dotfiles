@@ -17,6 +17,7 @@
     
     ./programs
 
+    inputs.plasma-manager.homeModules.plasma-manager
     inputs.homebrew.homeManagerModules.default
     ./homebrew.nix
   ];

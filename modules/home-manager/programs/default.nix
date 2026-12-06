@@ -12,6 +12,7 @@
     ./git.nix
     ./ghostty.nix
     ./nixvim
+    ./plasma
     ./zsh
   ];
 
