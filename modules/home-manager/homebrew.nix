@@ -10,7 +10,9 @@
   homebrew = {
     enable = pkgs.stdenv.hostPlatform.isDarwin;
 
-    taps = [ ];
+    taps = [ 
+      "0xerwin1/dbflux/dbflux" 
+    ];
 
     formulae = [
       "mise"
@@ -48,6 +50,7 @@
       "zen"
     ]
     ++ lib.optionals config.my.vars.host.work [
+      "glab"
       "meetingbar"
       "insomnia"
       "slack"
