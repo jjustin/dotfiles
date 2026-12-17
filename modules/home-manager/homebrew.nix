@@ -10,8 +10,11 @@
   homebrew = {
     enable = pkgs.stdenv.hostPlatform.isDarwin;
 
-    taps = [ 
-      "0xerwin1/dbflux/dbflux" 
+    taps = [
+      {
+        name = "0xerwin1/dbflux";
+        repo = "https://github.com/0xerwin1/homebrew-dbflux.git";
+      }
     ];
 
     formulae = [

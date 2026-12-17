@@ -71,13 +71,6 @@
 
           ./modules/home-manager/home.nix
           host
-          (
-            { config, lib, ... }:
-            {
-              nixpkgs.config.allowUnfreePredicate =
-                pkg: builtins.elem (lib.getName pkg) config.my.vars.unfreePackages;
-            }
-          )
         ];
       getConfiguration =
         {
@@ -144,7 +137,16 @@
 
           modules = homeModules {
             host = ./hosts/gaming.nix;
-          };
+          }
+          ++ [
+            (
+              { config, lib, ... }:
+              {
+                nixpkgs.config.allowUnfreePredicate =
+                  pkg: builtins.elem (lib.getName pkg) config.my.vars.unfreePackages;
+              }
+            )
+          ];
         };
       };
 

@@ -1,6 +1,7 @@
+{ pkgs, ... }:
 {
   programs.plasma = {
-    enable = true;
+    enable = pkgs.stdenv.hostPlatform.isLinux;
     shortcuts = {
       "KDE Keyboard Layout Switcher"."Switch to Last-Used Keyboard Layout" = "Meta+Alt+L";
       "KDE Keyboard Layout Switcher"."Switch to Next Keyboard Layout" = "Alt+Shift";
