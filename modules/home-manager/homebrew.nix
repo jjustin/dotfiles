@@ -23,6 +23,7 @@
       "podman"
     ]
     ++ lib.optionals config.my.vars.host.work [
+      "glab"
       "graphviz" # for infrastructure-diagram-mcp-server
     ];
 
@@ -53,7 +54,6 @@
       "zen"
     ]
     ++ lib.optionals config.my.vars.host.work [
-      "glab"
       "meetingbar"
       "insomnia"
       "slack"
