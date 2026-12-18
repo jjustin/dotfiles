@@ -10,6 +10,8 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+    # atuin owns Ctrl-R; fzf history moves to Ctrl-X Ctrl-R (bound below)
+    historyWidget.command = "";
   };
 
   programs.zsh = {
@@ -20,6 +22,11 @@
       "la" = "ls -lAh";
       "nukeport" = "f() { lsof -ti tcp:$1 | xargs -r kill -9; }; f";
     };
+
+    # OrbStack: command-line tools and integration (no-op where OrbStack isn't installed)
+    profileExtra = ''
+      source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+    '';
 
     autosuggestion.enable = true;
     syntaxHighlighting = {
@@ -44,6 +51,10 @@
     ];
 
     initContent = ''
+      # fzf history on Ctrl-X Ctrl-R (overrides compinit's _read_comp; atuin owns Ctrl-R)
+      zle -N fzf-history-widget
+      bindkey '^X^R' fzf-history-widget
+
       # Inlcude home-manager managed packages (For some reason that is not added automatically by hm)
       export PATH="$HOME/.nix-profile/bin:$PATH"
 
